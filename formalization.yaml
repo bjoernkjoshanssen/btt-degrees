@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Rigidity of the bounded truth-table degrees"
+  description: >-
+    Every order automorphism of the bounded truth-table degrees of sets of
+    natural numbers is the identity. A reduction uses a fixed finite number
+    of nonadaptive oracle queries. Their positions and the truth table may
+    vary computably with the input. We prove that the degree order exists
+    and that every presentation of this order has exactly one automorphism.
+    The proof obtains Borel representatives for arbitrary automorphisms,
+    bounds the oracle positions on which local representatives depend,
+    and decodes on a computable sequence of separated positions.
+  authors: ["Bjørn Kjos-Hanssen"]
+  responsible_maintainers: ["Bjørn Kjos-Hanssen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03D30", "03E15", "03B35"]
+
+sources:
+  - title: "Rigidity of the bounded truth-table degrees"
+    type: "paper"
+    relationship: "formalizes"
+    location: "Unpublished research draft, 20 December 2026, Theorem 1, Sections 1–3 and appendix"
+    id: "sha256:4dd78122b2f6a884d0fbbc3d2ff8e10774c063d3d7fe4de495abfa316b33b2f1"
+    note: >-
+      ChatGPT prepared this working draft for Bjørn Kjos-Hanssen in
+      response to his question about automorphisms. The digest identifies
+      the supplied PDF btt-rigidity.pdf. The note presents the proposed
+      argument for the bounded truth-table degrees. The README describes
+      the proof and the independent statement in the repository.
+  - title: "Rigidity of the truth-table and weak truth-table degrees"
+    authors: ["Bjørn Kjos-Hanssen"]
+    type: "paper"
+    relationship: "adapts"
+    location: "December 2026 working revision, Sections 4–5"
+    note: >-
+      The representation argument uses comparison of translated lists
+      and coding by columns. The corresponding Lean source is identified
+      below. The bounded query requirement changes the available operations
+      and the recovery argument.
+
+related_formalizations:
+  - id: "https://github.com/bjoernkjoshanssen/tt-auto/tree/968b04527849fc6e2e3b055f53733b6c06ae7fdb/RequestProject/TT"
+    relationship: "builds-on"
+    note: >-
+      The Borel modules adapt the category quantifier, generic meet,
+      independent column and row comparison proofs from this development.
+      Coordinatewise XOR gives translations with bounded query complexity.
+      Adapted code is included with attribution and licence in this
+      repository. The only direct Lake dependency is Mathlib.
+
+status:
+  scope: >-
+    The order is the quotient of all Boolean sequences by mutual bounded
+    truth-table reducibility. The query bound is fixed for each reduction
+    and can differ between reductions. A presentation is a surjection onto
+    a partial order whose comparison agrees exactly with this relation.
+    The existence theorem supplies a concrete quotient. The rigidity theorem
+    quantifies over every presentation and arbitrary order isomorphisms
+    from it to itself. It also computes the cardinality of the automorphism
+    group. Neither definability nor continuity is assumed. No result about
+    a prescribed fixed query bound or about a restricted class of oracles
+    is claimed. Counts exclude the two deliberate Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Btt.Palomar.rigidity"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Bjørn Kjos-Hanssen posed the question, suggested investigating
+        rigidity in light of related degree structures, directed the
+        formalization and maintains the repository.
+    - method: "agent"
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "ChatGPT with Lean and GitHub tools"
+      tool_setup: >-
+        ChatGPT developed the mathematical argument and wrote the informal
+        research draft. Codex implemented the Lean proof, adapted the
+        representation modules, prepared the independent statement and
+        submission files, and ran the build and transitive axiom checks.
+      prompting_notes: >-
+        The maintainer asked about nontrivial automorphisms, requested
+        investigation of rigidity, then requested the Lean proof and
+        preparation of a Palomar entry.
+  notes: >-
+    The AI contribution includes mathematical discovery and formalization.
+    Earlier work used in the proof is credited separately.
+
+fidelity:
+  divergences: >-
+    The draft states rigidity of the quotient. The compared formulation
+    additionally proves existence, transports the quotient result to
+    any presentation and makes the equivalent cardinality assertion
+    explicit. Fixed lists implement padded tables. The proof uses circuits
+    internally and proves their equivalence to these tables. It uses a
+    bound of 2^d on support size for a d-query mask test and thins the
+    computable sequence one query slot at a time. No claim is made that
+    every intermediate estimate is identical to the draft.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The proof development was merged in pull request 1 at the maintainer's
+    request. Lean checked the proof and its transitive axiom dependencies.
+    No independent human review of the mathematical argument, statement
+    fidelity or historical priority is claimed.
+
+alignment:
+  namespace: "Btt.Palomar"
+  statements:
+    - source: "Definition of bounded truth-table degrees following Theorem 1"
+      lean: "Btt.Palomar.exists_presentation"
+      module: "Solution"
+      status: "proved"
+      note: "The circuit quotient realizes exactly the comparison on padded truth tables."
+    - source: "Rigidity of the bounded truth-table degrees, Theorem 1"
+      lean: "Btt.Palomar.rigidity"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Conjugation transports Btt.rigidity to the proposed presentation.
+        The identity automorphism witnesses nonemptiness.
+
+acknowledgements: >-
+  The project uses Lean and Mathlib. See third_party/tt-auto for the
+  licence and notice accompanying the adapted representation proofs.

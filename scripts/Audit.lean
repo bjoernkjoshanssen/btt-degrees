@@ -1,4 +1,6 @@
-import Btt
+module
+
+import Solution
 
 #print axioms Btt.table_iff_circuit
 #print axioms Btt.Circuit.queries
@@ -41,3 +43,7 @@ import Btt
 #print axioms Btt.generic_of_residual
 #print axioms Btt.representative_exists
 #print axioms Btt.rigidity
+
+#print axioms Btt.Palomar.canonical
+#print axioms Btt.Palomar.exists_presentation
+#print axioms Btt.Palomar.rigidity
