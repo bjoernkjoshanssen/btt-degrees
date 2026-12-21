@@ -30,3 +30,8 @@ import Btt
 #print axioms Btt.Representative.rectangle
 #print axioms Btt.Representative.localLift
 #print axioms Btt.LocalLift.upper
+#print axioms Btt.dense_refinement
+#print axioms Btt.effective_lift
+#print axioms Btt.recovery_rectangle
+#print axioms Btt.recover_lifts
+#print axioms Btt.rigidity_of_representatives

@@ -61,22 +61,16 @@ of the bounded truth-table degrees is the identity. **The proof is in progress.*
   lifts with use witnesses and a normalized recovery equation with a dense
   mask test. The conditional endpoint is `Btt.rigidity_of_recovery`.
 
+* [Rectangles](Btt/Rectangles.lean) and [MaskRectangle](Btt/MaskRectangle.lean)
+  refine simultaneous equations and normalize the mask test.
+* [EffectiveLift](Btt/EffectiveLift.lean) and [Represented](Btt/Represented.lean)
+  construct use witnesses and recovery circuits. The theorem
+  `Btt.rigidity_of_representatives` needs only representatives continuous
+  on generic domains for the automorphism and its inverse.
+
 ## What remains
 
-For each direction of an automorphism we still need to construct the
-following data.
-
-1. A `Representative` from an arbitrary automorphism, e.g. by the Borel
-   representation argument. The first local lift then follows.
-2. A `UseWitness` after restricting the local lift. This requires
-   simultaneous uniformization of the two shift equations and the mask
-   equation, with compatible fixed prefixes.
-3. A `Recovery` from the resulting lifts for the automorphism and its
-   inverse. This requires a second simultaneous uniformization and
-   normalization on a common rectangle.
-
-The conditional endpoint takes explicit data as arguments. No axiom
-asserts the existence of any of these witnesses.
+Construct these representatives for arbitrary automorphisms.
 
 ## Build and audit
 
