@@ -21,17 +21,37 @@ of the bounded truth-table degrees is the identity. **The proof is in progress.*
 * [Rigidity](Btt/Rigidity.lean) proves the copy uses one oracle query and
   derives the **conditional** theorem `Btt.rigidity_of_decoders`.
   Its arguments include decoders for the automorphism and its inverse.
+* [Selection](Btt/Selection.lean) produces a computable increasing sequence
+  avoiding earlier positions in each bounded interference list. It thins
+  the sequence once per query slot. The choice of case for each slot need
+  not be effective in an index for the list function.
+* [Spacing](Btt/Spacing.lean) spaces that sequence for two computable use
+  bounds. Neither bound needs to be monotone.
+* [Construction](Btt/Construction.lean) builds the two computable templates
+  and constructs the decoder from normalized local data. Its theorem
+  `Btt.rigidity_of_localData` is the current conditional endpoint.
+* [MaskInfo](Btt/MaskInfo.lean) and [Locality](Btt/Locality.lean) show
+  how relative continuity and simultaneous dense mask tests yield a total
+  extension with uniformly finite supports. For d mask queries the proof
+  bounds the support size by 2^d, sufficient for interpolation.
+* [Interpolation](Btt/Interpolation.lean) proves the Boolean difference
+  identity and its degree consequence. If each output depends on at most
+  k positions, a common upper degree for the values at the non-base
+  vertices of a cube of dimension greater than k bounds the base value.
 
 ## What remains
 
-The missing mathematical theorem is existence of a decoder for every
-automorphism. This includes Borel representation, local finite dependence
-and interpolation, computable use bounds, the simultaneous category
-argument producing the normalized mask tests and recovery equation,
-and the effective coloring and spacing construction. The mask test
-in this project is a hypothesis after fixing the selector and absorbing
-its parameters. The passage to that form from a comeager rectangle
-still needs proof.
+The goal is to construct `LocalData π` for an arbitrary order automorphism.
+The fields require two total maps H and K with the corresponding degree
+upper bounds, computable use bounds, recovery on the tail of a zero-prefix
+cylinder, and a mask test with computable uniformly bounded interference
+lists. The decoder and template construction then applies in both directions.
+
+The outstanding steps include Borel representation, the Baire category
+arguments producing the dense tests, removal of generic parameters after
+interpolation, the proof of computable use bounds and simultaneous
+uniformization of recovery and mask tests. The locality and interpolation
+results are independent lemmas until those arguments are supplied.
 
 ## Build and audit
 
