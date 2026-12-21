@@ -1,10 +1,45 @@
 # Bounded truth-table degrees
 
-Lean 4.37.0 and Mathlib. The goal is to prove that every order automorphism
-of the bounded truth-table degrees is the identity. **The proof is in progress.**
+Every order automorphism of the bounded truth-table degrees is the identity.
+The main theorem in [Main](Btt/Main.lean) has no regularity assumptions.
 
-## Checked results
+```lean
+theorem Btt.rigidity (π : Btt.Degree ≃o Btt.Degree) :
+    π = OrderIso.refl Btt.Degree
+```
 
+Here an oracle is a function from ℕ to Bool. The query bound is a constant
+for the entire reduction. Both the query positions and the truth table can
+vary computably with the input. See [Tables](Btt/Tables.lean) for the
+equivalence with the circuit definition used to construct the quotient.
+
+## Proof outline
+
+1. Construct a countable family of Borel candidates for the image of each
+   degree by pulling back independent columns. A comparison on generic
+   lists detects the correct candidates by a Borel test. Select a Borel
+   representative and restrict it to a common residual set on which every
+   output bit is continuous.
+2. Use masks to obtain a lift with uniformly bounded finite dependence.
+   Boolean interpolation and generic parameter removal give the degree
+   upper bound everywhere. Simultaneous shift and mask equations yield a
+   computable bound on the positions of the dependencies.
+3. Combine lifts for the two directions on a common rectangle. Thin a
+   computable sequence to avoid interference and decode by copying two
+   templates. Applying the resulting inequalities in both directions gives
+   rigidity.
+
+## Guide to the proof
+
+* [BorelGenericMeet](Btt/BorelGenericMeet.lean) constructs a Borel selector
+  for existing meets. [BorelMask](Btt/BorelMask.lean) constructs the candidates.
+* [BorelGenericList](Btt/BorelGenericList.lean),
+  [BorelTranslatedList](Btt/BorelTranslatedList.lean) and
+  [BorelCompareRows](Btt/BorelCompareRows.lean) prove the comparison criterion.
+  [BorelCategoryQuantifier](Btt/BorelCategoryQuantifier.lean) and
+  [BorelRigidity](Btt/BorelRigidity.lean) give `BttRep.inducedByBorel`.
+  [Main](Btt/Main.lean) converts residual sets to generic predicates and
+  applies `Btt.rigidity_of_representatives` to both directions.
 * [Basic](Btt/Basic.lean) defines fixed Boolean circuits with computable
   oracle wires, proves closure under composition and a uniform bound on
   computable nonadaptive query lists, and constructs the partially ordered
@@ -59,8 +94,7 @@ of the bounded truth-table degrees is the identity. **The proof is in progress.*
   computable upper bounds on witness locations suffices.
 * [Recovery](Btt/Recovery.lean) derives the decoder hypotheses from local
   lifts with use witnesses and a normalized recovery equation with a dense
-  mask test. The conditional endpoint is `Btt.rigidity_of_recovery`.
-
+  mask test. This gives `Btt.rigidity_of_recovery`.
 * [Rectangles](Btt/Rectangles.lean) and [MaskRectangle](Btt/MaskRectangle.lean)
   refine simultaneous equations and normalize the mask test.
 * [EffectiveLift](Btt/EffectiveLift.lean) and [Represented](Btt/Represented.lean)
@@ -68,14 +102,28 @@ of the bounded truth-table degrees is the identity. **The proof is in progress.*
   `Btt.rigidity_of_representatives` needs only representatives continuous
   on generic domains for the automorphism and its inverse.
 
-## What remains
+## Source of the representation argument
 
-Construct these representatives for arbitrary automorphisms.
+The Borel modules adapt the
+[tt-auto proof](https://github.com/bjoernkjoshanssen/tt-auto/tree/968b04527849fc6e2e3b055f53733b6c06ae7fdb/RequestProject/TT)
+to btt circuits. Coordinatewise XOR replaces 2-adic addition. Each sum bit
+uses just one bit of each operand, and repeating the translation cancels it.
+The adapted files are included under Apache-2.0. See the
+[license](third_party/tt-auto/LICENSE) and [notice](third_party/tt-auto/NOTICE).
+The project has no dependency on the tt-auto repository.
 
 ## Build and audit
 
+With Lean 4.37.0 and the pinned Mathlib version, run
+
 ```sh
-lake exe cache get Mathlib.Computability.PartrecCode Mathlib.Order.RelIso.Basic
+lake exe cache get Mathlib.Computability.PartrecCode Mathlib.Order.RelIso.Basic \
+  Mathlib.Topology.Baire.BaireMeasurable Mathlib.Topology.Baire.Lemmas \
+  Mathlib.Topology.Baire.CompleteMetrizable Mathlib.Topology.MetricSpace.PiNat \
+  Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 lake build
 lake env lean scripts/Audit.lean
 ```
+
+The final line of the audit reports that `Btt.rigidity` depends only on
+`propext`, `Classical.choice`, and `Quot.sound`.

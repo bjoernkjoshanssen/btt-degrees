@@ -35,3 +35,9 @@ import Btt
 #print axioms Btt.recovery_rectangle
 #print axioms Btt.recover_lifts
 #print axioms Btt.rigidity_of_representatives
+#print axioms BttRep.independent_columns
+#print axioms BttRep.compare_all
+#print axioms BttRep.inducedByBorel
+#print axioms Btt.generic_of_residual
+#print axioms Btt.representative_exists
+#print axioms Btt.rigidity
