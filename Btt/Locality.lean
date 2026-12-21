@@ -83,7 +83,7 @@ theorem MaskInfo.finite {D f N} (m : MaskInfo D f N) :
     · exact (hs.2 _ h one.1).elim
   exact List.mem_map.mpr ⟨_, List.mem_range.mpr (m.bound y hy), by simp [pick,ex,eq]⟩
 
-private theorem list_cutoff (q : List ℕ) : ∃ m : ℕ, ∀ i ∈ q, i < m := by
+theorem list_cutoff (q : List ℕ) : ∃ m : ℕ, ∀ i ∈ q, i < m := by
   induction q with
   | nil => exact ⟨0,by simp⟩
   | cons i q ih =>
