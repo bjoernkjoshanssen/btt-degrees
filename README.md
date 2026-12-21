@@ -13,6 +13,28 @@ for the entire reduction. Both the query positions and the truth table can
 vary computably with the input. See [Tables](Btt/Tables.lean) for the
 equivalence with the circuit definition used to construct the quotient.
 
+## Palomar statement
+
+[Challenge.lean](Challenge.lean) imports only Mathlib. Read its two definitions
+first. The list of query functions is chosen **before** the input n. If its
+length is k, only the 2^k Boolean answer patterns of that length are used.
+The values of the row function at other lengths have no effect.
+
+* `Btt.Palomar.exists_presentation` proves that a partial order with exactly
+  this comparison exists. [Solution.lean](Solution.lean) uses the circuit
+  quotient and `Btt.table_iff_circuit` to verify both directions.
+* `Btt.Palomar.rigidity` proves that every order automorphism in every such
+  presentation is the identity and that the automorphism group has
+  cardinality one. Choosing representatives yields an order isomorphism
+  with the quotient. Conjugating by that isomorphism reduces the claim to
+  `Btt.rigidity`.
+
+The two deliberate `sorry` declarations in the Challenge specify the proof
+obligations. The Solution and the development it imports contain no proof
+placeholders. [comparator.json](comparator.json) selects both theorems.
+[formalization.yaml](formalization.yaml) records the draft, prior work,
+AI contributions and review status.
+
 ## Proof outline
 
 1. Construct a countable family of Borel candidates for the image of each
@@ -125,5 +147,13 @@ lake build
 lake env lean scripts/Audit.lean
 ```
 
-The final line of the audit reports that `Btt.rigidity` depends only on
-`propext`, `Classical.choice`, and `Quot.sound`.
+The audit includes the core theorem and both Palomar theorems. Their
+only axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+
+For an independent comparison, use a fresh checkout on Linux with
+Bubblewrap installed. Fetch the same Mathlib cache and run
+`lake comparator --config comparator.json`. The read-only GitHub workflow
+runs the pinned Palomar mechanical preflight on the PR head and on main.
+It does not submit an entry to the registry.
+
+This project is distributed under the [Apache License 2.0](LICENSE).
